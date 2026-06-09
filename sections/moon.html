@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Observing the Moon through a telescope — features, best times, and sketching guide.">
+  <title>The Moon — Stargazer's Handbook</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔭</text></svg>">
+</head>
+<body>
+
+<div class="progress-bar" id="progress-bar"></div>
+<div id="sidebar-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:89;display:none;"></div>
+
+<div class="site-wrapper">
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="../index.html" class="site-logo">
+        <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" stroke="#6b8cff" stroke-width="1.5" fill="none" opacity="0.3"/>
+          <circle cx="18" cy="18" r="6" fill="#6b8cff" opacity="0.8"/>
+          <circle cx="18" cy="6"  r="2" fill="#f0b84a"/>
+          <circle cx="30" cy="13" r="1.5" fill="#fff" opacity="0.6"/>
+          <line x1="18" y1="18" x2="30" y2="8" stroke="#6b8cff" stroke-width="1" opacity="0.5"/>
+        </svg>
+        <span class="logo-text">Stargazer's Handbook<span class="logo-sub">Telescope Club</span></span>
+      </a>
+      <div class="header-search" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="search-input" class="search-input" placeholder="Search topics, keywords…" autocomplete="off" aria-label="Search the guide">
+        <div id="search-results" class="search-results-dropdown" role="listbox"></div>
+      </div>
+      <nav class="header-nav" aria-label="Site navigation">
+        <a href="../index.html">Home</a>
+        <a href="../sections/setup.html">Quick Start</a>
+        <a href="../appendix/glossary.html">Glossary</a>
+        <a href="../appendix/resources.html">Resources</a>
+      </nav>
+      <button class="burger" id="burger" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <nav class="site-sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="nav-section">
+      <span class="nav-section-label">Getting Started</span>
+      <a href="../index.html" class="nav-item "><span class="nav-item-icon">🏠</span> Home</a>
+      <a href="../sections/choosing-telescope.html" class="nav-item"><span class="nav-item-icon">🔭</span> Choosing a Telescope</a>
+      <a href="../sections/mounts.html" class="nav-item"><span class="nav-item-icon">⚙️</span> Mounts</a>
+      <a href="../sections/eyepieces.html" class="nav-item"><span class="nav-item-icon">🔬</span> Eyepieces &amp; Accessories</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Procedures</span>
+      <a href="../sections/setup.html" class="nav-item"><span class="nav-item-icon">📋</span> Setup Guide</a>
+      <a href="../sections/collimation.html" class="nav-item"><span class="nav-item-icon">🎯</span> Collimation</a>
+      <a href="../sections/maintenance.html" class="nav-item"><span class="nav-item-icon">🔧</span> Maintenance &amp; Care</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Observing</span>
+      <a href="../sections/moon.html" class="nav-item active"><span class="nav-item-icon">🌙</span> The Moon</a>
+      <a href="../sections/planets.html" class="nav-item"><span class="nav-item-icon">🪐</span> The Planets</a>
+      <a href="../sections/dso.html" class="nav-item"><span class="nav-item-icon">🌌</span> Deep Sky Objects</a>
+      <a href="../sections/star-hopping.html" class="nav-item"><span class="nav-item-icon">⭐</span> Star Hopping</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Photography</span>
+      <a href="../sections/astrophotography.html" class="nav-item"><span class="nav-item-icon">📷</span> Astrophotography</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Appendix</span>
+      <a href="../appendix/glossary.html" class="nav-item"><span class="nav-item-icon">📖</span> Glossary</a>
+      <a href="../appendix/quick-reference.html" class="nav-item"><span class="nav-item-icon">📊</span> Quick Reference</a>
+      <a href="../appendix/resources.html" class="nav-item"><span class="nav-item-icon">🔗</span> Club Resources</a>
+    </div>
+  </nav>
+
+  <main class="site-content" id="main-content" tabindex="-1">
+    <div class="content-inner">
+
+      <div class="page-hero">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">›</span>
+          <span>Observing</span>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">The Moon</span>
+        </nav>
+        <h1 class="page-title">The Moon</h1>
+        <p class="page-subtitle">Earth's nearest neighbour is the finest object in a small telescope. Explore craters, rilles, mountains, and maria as the terminator sweeps across the surface.</p>
+        <div class="page-meta">
+          <span class="page-meta-item">📅 Last updated: <time datetime="2025-01-01">January 2025</time></span>
+          <span class="page-meta-item">✏️ Content coming soon</span>
+        </div>
+      </div>
+
+      <div class="callout warning">
+        <span class="callout-icon">🚧</span>
+        <div class="callout-body">
+          <div class="callout-title">Page under construction</div>
+          This section is being written. Content will be added soon — use the template below as your guide for adding it. In the meantime, explore other sections or check the <a href="../appendix/glossary.html">Glossary</a>.
+        </div>
+      </div>
+
+      <h2 id="how-to-add-content">How to add content to this page</h2>
+      <p>Open <code>sections/moon.html</code> in your editor. Replace the construction callout and this section with your own content. The <a href="../templates/page-template.html">page template</a> has annotated examples of every component — headings, callouts, steps, tables, media embeds, and more.</p>
+
+      <ol class="steps">
+        <li>Copy <code>templates/page-template.html</code> to a new file in <code>sections/</code> or <code>appendix/</code>.</li>
+        <li>Fill in all <strong>★</strong> markers: page title, breadcrumb section, description, and TOC items.</li>
+        <li>Write your content using the documented component patterns.</li>
+        <li>Add your page to the <code>SEARCH_INDEX</code> array in <code>assets/js/main.js</code>.</li>
+        <li>Update the <code>active</code> class on the correct sidebar link so it highlights when visiting this page.</li>
+      </ol>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Media tip</div>
+          Place images in <code>assets/images/</code>, videos in <code>assets/videos/</code>, and SVG diagrams in <code>assets/diagrams/</code>. Read the README files in each folder for embedding instructions.
+        </div>
+      </div>
+
+      <!-- PAGE NAVIGATION -->
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="../sections/collimation.html" class="page-nav-link prev">
+          <span class="page-nav-dir">← Previous</span>
+          <span class="page-nav-title">Collimation</span>
+        </a>
+        <a href="../sections/planets.html" class="page-nav-link next">
+          <span class="page-nav-dir">Next →</span>
+          <span class="page-nav-title">The Planets</span>
+        </a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-text">© 2025 Telescope Club · Built with ♥ and hosted on GitHub Pages</div>
+      <div class="footer-links">
+        <a href="https://github.com/rabidkoala25/telescope-guide" target="_blank" rel="noopener">GitHub</a>
+        <a href="../appendix/glossary.html">Glossary</a>
+        <a href="../appendix/resources.html">Resources</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    ╔══════════════════════════════════════════════════════════════════╗
+    ║  TELESCOPE GUIDE — PAGE TEMPLATE                                 ║
+    ║  HOW TO USE THIS TEMPLATE:                                       ║
+    ║  1. Copy this file to sections/ or appendix/                     ║
+    ║  2. Rename it (e.g. my-topic.html)                               ║
+    ║  3. Fill in the REQUIRED fields marked with ★                    ║
+    ║  4. Add your content in the CONTENT AREA below                   ║
+    ║  5. Update the sidebar nav in ALL pages (or use an include)      ║
+    ║  6. Register the page in assets/js/main.js SEARCH_INDEX array    ║
+    ╚══════════════════════════════════════════════════════════════════╝
+  -->
+
+  <!-- ★ META: Update these for your page -->
+  <meta name="description" content="DESCRIPTION OF THIS PAGE">
+  <title>PAGE TITLE — Stargazer's Handbook</title>
+
+  <!-- ★ PATH FIX: adjust ../ depth if this page is nested deeper -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔭</text></svg>">
+</head>
+<body>
+
+<div class="progress-bar" id="progress-bar"></div>
+<div id="sidebar-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:89;display:none;"></div>
+
+<div class="site-wrapper">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       HEADER — DO NOT EDIT (same on every page)
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="../index.html" class="site-logo">
+        <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" stroke="#6b8cff" stroke-width="1.5" fill="none" opacity="0.3"/>
+          <circle cx="18" cy="18" r="6" fill="#6b8cff" opacity="0.8"/>
+          <circle cx="18" cy="6"  r="2" fill="#f0b84a"/>
+          <circle cx="30" cy="13" r="1.5" fill="#fff" opacity="0.6"/>
+          <line x1="18" y1="18" x2="30" y2="8" stroke="#6b8cff" stroke-width="1" opacity="0.5"/>
+        </svg>
+        <span class="logo-text">
+          Stargazer's Handbook
+          <span class="logo-sub">Telescope Club</span>
+        </span>
+      </a>
+      <div class="header-search" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="search-input" class="search-input" placeholder="Search topics, keywords…"
+               autocomplete="off" aria-label="Search the guide">
+        <div id="search-results" class="search-results-dropdown" role="listbox"></div>
+      </div>
+      <nav class="header-nav" aria-label="Site navigation">
+        <a href="../index.html">Home</a>
+        <a href="../sections/setup.html">Quick Start</a>
+        <a href="../appendix/glossary.html">Glossary</a>
+        <a href="../appendix/resources.html">Resources</a>
+      </nav>
+      <button class="burger" id="burger" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SIDEBAR — Update the active page link below
+       ═══════════════════════════════════════════════════════════════ -->
+  <nav class="site-sidebar" id="sidebar" aria-label="Main navigation">
+
+    <div class="nav-section">
+      <span class="nav-section-label">Getting Started</span>
+      <a href="../index.html" class="nav-item"><span class="nav-item-icon">🏠</span> Home</a>
+      <a href="../sections/choosing-telescope.html" class="nav-item"><span class="nav-item-icon">🔭</span> Choosing a Telescope</a>
+      <a href="../sections/mounts.html" class="nav-item"><span class="nav-item-icon">⚙️</span> Mounts</a>
+      <a href="../sections/eyepieces.html" class="nav-item"><span class="nav-item-icon">🔬</span> Eyepieces &amp; Accessories</a>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-section-label">Procedures</span>
+      <a href="../sections/setup.html" class="nav-item"><span class="nav-item-icon">📋</span> Setup Guide</a>
+      <a href="../sections/collimation.html" class="nav-item"><span class="nav-item-icon">🎯</span> Collimation</a>
+      <a href="../sections/maintenance.html" class="nav-item"><span class="nav-item-icon">🔧</span> Maintenance &amp; Care</a>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-section-label">Observing</span>
+      <a href="../sections/moon.html" class="nav-item"><span class="nav-item-icon">🌙</span> The Moon</a>
+      <a href="../sections/planets.html" class="nav-item"><span class="nav-item-icon">🪐</span> The Planets</a>
+      <a href="../sections/dso.html" class="nav-item"><span class="nav-item-icon">🌌</span> Deep Sky Objects</a>
+      <a href="../sections/star-hopping.html" class="nav-item"><span class="nav-item-icon">⭐</span> Star Hopping</a>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-section-label">Photography</span>
+      <a href="../sections/astrophotography.html" class="nav-item"><span class="nav-item-icon">📷</span> Astrophotography</a>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-section-label">Appendix</span>
+      <a href="../appendix/glossary.html" class="nav-item"><span class="nav-item-icon">📖</span> Glossary</a>
+      <a href="../appendix/quick-reference.html" class="nav-item"><span class="nav-item-icon">📊</span> Quick Reference</a>
+      <a href="../appendix/resources.html" class="nav-item"><span class="nav-item-icon">🔗</span> Club Resources</a>
+    </div>
+
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MAIN CONTENT — Edit everything below this line
+       ═══════════════════════════════════════════════════════════════ -->
+  <main class="site-content" id="main-content" tabindex="-1">
+    <div class="content-inner">
+
+      <!-- ★ PAGE HEADER -->
+      <div class="page-hero">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">›</span>
+          <span>SECTION NAME</span>   <!-- ★ e.g. Equipment, Procedures, Observing -->
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">PAGE TITLE</span>   <!-- ★ -->
+        </nav>
+        <h1 class="page-title">PAGE TITLE</h1>   <!-- ★ -->
+        <p class="page-subtitle">A one-sentence description of what this page covers.</p>   <!-- ★ -->
+        <div class="page-meta">
+          <span class="page-meta-item">📅 Last updated: <time datetime="YYYY-MM-DD">Month YYYY</time></span>   <!-- ★ -->
+          <span class="page-meta-item">⏱ ~X min read</span>
+        </div>
+      </div>
+
+      <!-- ★ TABLE OF CONTENTS (list the h2 headings on this page) -->
+      <div class="toc-box">
+        <div class="toc-label">📋 On this page</div>
+        <ol class="toc-list">
+          <li><a href="#section-one">First section heading</a></li>   <!-- ★ -->
+          <li><a href="#section-two">Second section heading</a></li>
+          <li><a href="#section-three">Third section heading</a></li>
+        </ol>
+      </div>
+
+      <!-- ════════════════════════════════════════════════
+           ★ YOUR CONTENT STARTS HERE
+           ════════════════════════════════════════════════ -->
+
+      <h2 id="section-one" data-section="Section 1">First section heading</h2>
+
+      <p>Write your content here. Use standard HTML elements — paragraphs, lists, headings.</p>
+
+      <!-- CALLOUT EXAMPLES — pick the right type:
+           info (blue) · warning (gold) · danger (red) · tip (green) -->
+      <div class="callout info">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-body">
+          <div class="callout-title">Note</div>
+          Something the reader should know.
+        </div>
+      </div>
+
+      <div class="callout warning">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body">
+          <div class="callout-title">Warning</div>
+          Something that could cause problems.
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Tip</div>
+          A helpful technique or shortcut.
+        </div>
+      </div>
+
+
+      <!-- KEYWORD EXAMPLE -->
+      <p>
+        The <span class="keyword" data-term="aperture">aperture</span> of your telescope is the single most
+        important factor in what you can see.
+        <!-- Add data-term matching a key in the GLOSSARY object in main.js -->
+      </p>
+
+
+      <!-- STEP-BY-STEP PROCEDURE -->
+      <h3>Step-by-step procedure</h3>
+      <ol class="steps">
+        <li>First, do this thing.</li>
+        <li>Then, do the next thing.</li>
+        <li>Finally, complete the procedure.</li>
+      </ol>
+
+
+      <!-- ─── EMBEDDING AN IMAGE ──────────────────────────────────
+           Put your image in: assets/images/your-image.jpg
+           Use descriptive alt text for accessibility.
+      ─────────────────────────────────────────────────────────── -->
+      <figure class="media-figure">
+        <img
+          src="../assets/images/placeholder.jpg"
+          alt="Describe what the image shows here"
+          data-lightbox
+        >
+        <!-- data-lightbox makes the image clickable to zoom in -->
+        <figcaption>Figure 1. Caption describing what the image shows and its source.</figcaption>
+      </figure>
+
+
+      <!-- ─── EMBEDDING AN IMAGE GALLERY ────────────────────────
+           All images in .image-grid are automatically lightbox-enabled.
+      ─────────────────────────────────────────────────────────── -->
+      <div class="image-grid">
+        <img src="../assets/images/photo-1.jpg" alt="Caption for photo 1">
+        <img src="../assets/images/photo-2.jpg" alt="Caption for photo 2">
+        <img src="../assets/images/photo-3.jpg" alt="Caption for photo 3">
+      </div>
+
+
+      <!-- ─── EMBEDDING A LOCAL VIDEO ───────────────────────────
+           Put your video in: assets/videos/your-video.mp4
+           Also provide a .webm version for wider browser support.
+      ─────────────────────────────────────────────────────────── -->
+      <div class="video-wrap">
+        <video controls poster="../assets/images/video-poster.jpg">
+          <source src="../assets/videos/your-video.mp4"  type="video/mp4">
+          <source src="../assets/videos/your-video.webm" type="video/webm">
+          Your browser doesn't support HTML5 video. <a href="../assets/videos/your-video.mp4">Download the video</a>.
+        </video>
+        <div class="video-caption">Video 1. Brief description of what this video demonstrates.</div>
+      </div>
+
+
+      <!-- ─── EMBEDDING A DIAGRAM (SVG) ─────────────────────────
+           Option A: inline SVG (best for small diagrams)
+           Option B: <img src="../assets/diagrams/my-diagram.svg">
+           Option C: external SVG file via object tag
+      ─────────────────────────────────────────────────────────── -->
+      <div class="diagram-wrap">
+        <!-- Option A: inline SVG -->
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="max-width:400px">
+          <rect width="400" height="200" fill="none"/>
+          <text x="200" y="100" text-anchor="middle" fill="#6b8cff" font-family="Space Grotesk, sans-serif" font-size="14">
+            Replace with your diagram SVG
+          </text>
+        </svg>
+        <!-- Option B: image file -->
+        <!-- <img src="../assets/diagrams/my-diagram.svg" alt="Diagram description"> -->
+        <div class="diagram-caption">Diagram 1. Caption for this diagram.</div>
+      </div>
+
+
+      <!-- ─── DATA TABLE ─────────────────────────────────────────── -->
+      <h2 id="section-two" data-section="Section 2">Second section heading</h2>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Column 1</th>
+              <th>Column 2</th>
+              <th>Column 3</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Row 1 data</td>
+              <td>Row 1 data</td>
+              <td>Row 1 data</td>
+              <td>Notes here</td>
+            </tr>
+            <tr>
+              <td>Row 2 data</td>
+              <td>Row 2 data</td>
+              <td>Row 2 data</td>
+              <td>Notes here</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <!-- ─── INTERNAL LINKS ─────────────────────────────────────── -->
+      <h2 id="section-three" data-section="Section 3">Third section heading</h2>
+
+      <p>
+        Cross-link to related pages like this:
+        <a href="../sections/collimation.html">Collimation guide</a> or
+        to a specific heading: <a href="../sections/setup.html#polar-alignment">Polar alignment section</a>.
+      </p>
+
+      <p>
+        Link to the glossary for a term:
+        <a href="../appendix/glossary.html#aperture">aperture definition</a>.
+      </p>
+
+      <!-- ════════════════════════════════════════════════
+           ★ YOUR CONTENT ENDS HERE
+           ════════════════════════════════════════════════ -->
+
+      <!-- PAGE NAVIGATION — ★ update prev/next links and titles -->
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="../sections/PREVIOUS-PAGE.html" class="page-nav-link prev">
+          <span class="page-nav-dir">← Previous</span>
+          <span class="page-nav-title">Previous Page Title</span>
+        </a>
+        <a href="../sections/NEXT-PAGE.html" class="page-nav-link next">
+          <span class="page-nav-dir">Next →</span>
+          <span class="page-nav-title">Next Page Title</span>
+        </a>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FOOTER — DO NOT EDIT
+       ═══════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-text">© 2025 Telescope Club · Built with ♥ and hosted on GitHub Pages</div>
+      <div class="footer-links">
+        <a href="https://github.com/rabidkoala25/telescope-guide" target="_blank" rel="noopener">GitHub</a>
+        <a href="../appendix/glossary.html">Glossary</a>
+        <a href="../appendix/resources.html">Resources</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

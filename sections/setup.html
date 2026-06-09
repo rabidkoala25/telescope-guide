@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Step-by-step guide to assembling and aligning your telescope for a night's observing.">
+  <title>Setting Up Your Telescope — Stargazer's Handbook</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔭</text></svg>">
+</head>
+<body>
+
+<div class="progress-bar" id="progress-bar"></div>
+<div id="sidebar-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:89;display:none;"></div>
+
+<div class="site-wrapper">
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="../index.html" class="site-logo">
+        <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" stroke="#6b8cff" stroke-width="1.5" fill="none" opacity="0.3"/>
+          <circle cx="18" cy="18" r="6" fill="#6b8cff" opacity="0.8"/>
+          <circle cx="18" cy="6"  r="2" fill="#f0b84a"/>
+          <circle cx="30" cy="13" r="1.5" fill="#fff" opacity="0.6"/>
+          <line x1="18" y1="18" x2="30" y2="8" stroke="#6b8cff" stroke-width="1" opacity="0.5"/>
+        </svg>
+        <span class="logo-text">Stargazer's Handbook<span class="logo-sub">Telescope Club</span></span>
+      </a>
+      <div class="header-search" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="search-input" class="search-input" placeholder="Search topics, keywords…" autocomplete="off" aria-label="Search the guide">
+        <div id="search-results" class="search-results-dropdown" role="listbox"></div>
+      </div>
+      <nav class="header-nav" aria-label="Site navigation">
+        <a href="../index.html">Home</a>
+        <a href="../sections/setup.html">Quick Start</a>
+        <a href="../appendix/glossary.html">Glossary</a>
+        <a href="../appendix/resources.html">Resources</a>
+      </nav>
+      <button class="burger" id="burger" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <nav class="site-sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="nav-section">
+      <span class="nav-section-label">Getting Started</span>
+      <a href="../index.html" class="nav-item"><span class="nav-item-icon">🏠</span> Home</a>
+      <a href="../sections/choosing-telescope.html" class="nav-item"><span class="nav-item-icon">🔭</span> Choosing a Telescope</a>
+      <a href="../sections/mounts.html" class="nav-item"><span class="nav-item-icon">⚙️</span> Mounts</a>
+      <a href="../sections/eyepieces.html" class="nav-item"><span class="nav-item-icon">🔬</span> Eyepieces &amp; Accessories</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Procedures</span>
+      <a href="../sections/setup.html" class="nav-item active"><span class="nav-item-icon">📋</span> Setup Guide</a>
+      <a href="../sections/collimation.html" class="nav-item"><span class="nav-item-icon">🎯</span> Collimation</a>
+      <a href="../sections/maintenance.html" class="nav-item"><span class="nav-item-icon">🔧</span> Maintenance &amp; Care</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Observing</span>
+      <a href="../sections/moon.html" class="nav-item"><span class="nav-item-icon">🌙</span> The Moon</a>
+      <a href="../sections/planets.html" class="nav-item"><span class="nav-item-icon">🪐</span> The Planets</a>
+      <a href="../sections/dso.html" class="nav-item"><span class="nav-item-icon">🌌</span> Deep Sky Objects</a>
+      <a href="../sections/star-hopping.html" class="nav-item"><span class="nav-item-icon">⭐</span> Star Hopping</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Photography</span>
+      <a href="../sections/astrophotography.html" class="nav-item"><span class="nav-item-icon">📷</span> Astrophotography</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Appendix</span>
+      <a href="../appendix/glossary.html" class="nav-item"><span class="nav-item-icon">📖</span> Glossary</a>
+      <a href="../appendix/quick-reference.html" class="nav-item"><span class="nav-item-icon">📊</span> Quick Reference</a>
+      <a href="../appendix/resources.html" class="nav-item"><span class="nav-item-icon">🔗</span> Club Resources</a>
+    </div>
+  </nav>
+
+  <main class="site-content" id="main-content" tabindex="-1">
+    <div class="content-inner">
+
+      <div class="page-hero">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">›</span>
+          <span>Procedures</span>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">Setting Up Your Telescope</span>
+        </nav>
+        <h1 class="page-title">Setting Up Your Telescope</h1>
+        <p class="page-subtitle">From bag to first light — a step-by-step procedure for assembling, aligning, and preparing your telescope for a night's observing.</p>
+        <div class="page-meta">
+          <span class="page-meta-item">📅 Last updated: <time datetime="2025-01-01">January 2025</time></span>
+          <span class="page-meta-item">⏱ ~12 min read</span>
+          <span class="page-meta-item">🎯 All skill levels</span>
+        </div>
+      </div>
+
+      <div class="toc-box">
+        <div class="toc-label">📋 On this page</div>
+        <ol class="toc-list">
+          <li><a href="#before-you-go">Before you go out</a></li>
+          <li><a href="#site-selection">Choosing your site</a></li>
+          <li><a href="#assembly">Assembly procedure</a></li>
+          <li><a href="#polar-alignment">Polar alignment</a></li>
+          <li><a href="#finding-focus">Finding focus</a></li>
+          <li><a href="#dark-adaptation">Dark adaptation</a></li>
+          <li><a href="#packing-up">Packing up</a></li>
+        </ol>
+      </div>
+
+      <!-- ─── SECTION: BEFORE YOU GO ─── -->
+      <h2 id="before-you-go" data-section="Preparation">Before you go out</h2>
+
+      <p>A successful observing session begins long before you step outside. Taking ten minutes to prepare indoors will save significant frustration in the dark.</p>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Cool-down time</div>
+          A telescope needs 30–60 minutes to thermally equalise with the outside air. Set it up near the door or outside before dark. A mirror that is still warm from indoors will produce blurry, "boiling" images.
+        </div>
+      </div>
+
+      <h3>Your pre-session checklist</h3>
+      <ul>
+        <li>Check the weather forecast — cloud cover, <span class="keyword" data-term="seeing">seeing</span>, and <span class="keyword" data-term="transparency">transparency</span></li>
+        <li>Charge any batteries (GoTo hand controller, dew heaters, red torch)</li>
+        <li>Prepare your eyepiece case — at least a low-power, medium-power, and high-power eyepiece</li>
+        <li>Download a sky chart or open your planetarium app</li>
+        <li>Dress warmer than you think you need to — you are standing still in cold air</li>
+        <li>Bring a red torch only — white light destroys night vision</li>
+      </ul>
+
+      <!-- ─── SECTION: SITE SELECTION ─── -->
+      <h2 id="site-selection" data-section="Location">Choosing your site</h2>
+
+      <p>The quality of your night will depend as much on where you observe as what you observe with.</p>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Factor</th><th>What to look for</th><th>Why it matters</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Light pollution</strong></td>
+              <td>Bortle scale 4 or lower for deep sky. In-town is fine for planets.</td>
+              <td>Artificial light washes out faint nebulae and galaxies.</td>
+            </tr>
+            <tr>
+              <td><strong>Horizon</strong></td>
+              <td>As low as possible, especially to the south</td>
+              <td>Objects near the horizon cross maximum atmosphere — poor seeing.</td>
+            </tr>
+            <tr>
+              <td><strong>Ground surface</strong></td>
+              <td>Stable, level, not concrete (stores heat)</td>
+              <td>Concrete radiates heat after sunset, creating local turbulence.</td>
+            </tr>
+            <tr>
+              <td><strong>Shelter</strong></td>
+              <td>Avoid wind, but don't observe from inside a doorway</td>
+              <td>Wind causes vibration; doorways create thermal currents.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ─── SECTION: ASSEMBLY ─── -->
+      <h2 id="assembly" data-section="Assembly">Assembly procedure</h2>
+
+      <p>The exact procedure will vary by telescope type. These steps apply broadly to a refractor or Newtonian on an equatorial mount. See your telescope's manual for anything specific to your model.</p>
+
+      <div class="callout warning">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body">
+          <div class="callout-title">Never point at the Sun</div>
+          Never point an unfiltered telescope at or near the Sun, even briefly. This will cause instant, permanent, irreversible blindness and will damage the optics. A solar filter must be placed <em>over the objective</em> before pointing anywhere near the Sun.
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li>Extend and lock the tripod legs on a stable, level surface. Adjust height so the mount head is comfortable to reach.</li>
+        <li>Attach the mount head to the tripod. Hand-tighten the central bolt firmly — this joint bears the full weight of the telescope.</li>
+        <li>Loosen the <span class="keyword" data-term="equatorial">equatorial</span> mount's latitude adjustment and set it to your local latitude. Rochdale, UK is approximately 53.6°N. Lock the latitude bolt.</li>
+        <li>Attach the counterweight shaft and slide on the counterweight. Do not release it until the shaft is pointing downward and the lock screw is hand-tight.</li>
+        <li>Attach the telescope tube to the mount saddle. Tighten both saddle bolts evenly.</li>
+        <li>Balance the telescope in Right Ascension (east-west) by loosening the RA lock and adjusting until the tube stays where it is placed. Tighten the lock.</li>
+        <li>Balance the telescope in Declination (up-down axis) by sliding the tube in its rings. Tighten both ring bolts.</li>
+        <li>Attach the <span class="keyword" data-term="eyepiece">eyepiece</span> focuser. Insert your lowest-magnification eyepiece to begin.</li>
+        <li>Attach the finder scope (red dot or optical) and align it to a distant daytime object before the session.</li>
+      </ol>
+
+      <!-- DIAGRAM: telescope part labels -->
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" style="max-width:600px;width:100%">
+          <!-- Telescope tube -->
+          <rect x="120" y="110" width="280" height="60" rx="6" fill="#1e2538" stroke="#2a3248" stroke-width="1.5"/>
+          <!-- Objective lens -->
+          <ellipse cx="120" cy="140" rx="12" ry="30" fill="#6b8cff" opacity="0.6"/>
+          <!-- Eyepiece holder -->
+          <rect x="340" y="125" width="30" height="30" rx="3" fill="#2a3248" stroke="#4a5678"/>
+          <!-- Eyepiece -->
+          <rect x="355" y="118" width="20" height="44" rx="4" fill="#3d5299" stroke="#6b8cff"/>
+          <!-- Focuser knob -->
+          <circle cx="370" cy="156" r="8" fill="#1e2538" stroke="#4a5678"/>
+          <!-- Mount head / EQ -->
+          <rect x="210" y="170" width="80" height="30" rx="4" fill="#161b27" stroke="#2a3248"/>
+          <!-- Polar axis label line -->
+          <line x1="250" y1="170" x2="250" y2="100" stroke="#6b8cff" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+          <!-- Counterweight shaft -->
+          <rect x="245" y="200" width="10" height="70" rx="2" fill="#2a3248" stroke="#4a5678"/>
+          <!-- Counterweight -->
+          <ellipse cx="250" cy="278" rx="22" ry="14" fill="#161b27" stroke="#4a5678" stroke-width="1.5"/>
+          <!-- Tripod legs -->
+          <line x1="250" y1="200" x2="180" y2="310" stroke="#2a3248" stroke-width="4" stroke-linecap="round"/>
+          <line x1="250" y1="200" x2="250" y2="310" stroke="#2a3248" stroke-width="4" stroke-linecap="round"/>
+          <line x1="250" y1="200" x2="320" y2="310" stroke="#2a3248" stroke-width="4" stroke-linecap="round"/>
+          <!-- Labels -->
+          <text x="80"  y="130" fill="#6b8cff"   font-family="Space Grotesk,sans-serif" font-size="11" text-anchor="middle">Objective</text>
+          <text x="80"  y="143" fill="#6b8cff"   font-family="Space Grotesk,sans-serif" font-size="11" text-anchor="middle">lens</text>
+          <text x="395" y="137" fill="#c8d0e8"   font-family="Space Grotesk,sans-serif" font-size="11">Eyepiece</text>
+          <text x="395" y="162" fill="#c8d0e8"   font-family="Space Grotesk,sans-serif" font-size="11">Focuser</text>
+          <text x="220" y="193" fill="#c8d0e8"   font-family="Space Grotesk,sans-serif" font-size="11">EQ Mount</text>
+          <text x="280" y="130" fill="#6b8cff"   font-family="Space Grotesk,sans-serif" font-size="10" opacity="0.7">Polar axis</text>
+          <text x="284" y="285" fill="#4a5678"   font-family="Space Grotesk,sans-serif" font-size="11">Counterweight</text>
+          <text x="330" y="318" fill="#4a5678"   font-family="Space Grotesk,sans-serif" font-size="11">Tripod</text>
+        </svg>
+        <div class="diagram-caption">Diagram 1. Main components of a refractor telescope on an equatorial mount.</div>
+      </div>
+
+      <!-- ─── EXAMPLE VIDEO EMBED ─── -->
+      <h3>Video walkthrough</h3>
+      <p>The video below demonstrates the full assembly process. Replace the <code>src</code> with your own video file in <code>assets/videos/</code>.</p>
+
+      <div class="video-wrap">
+        <video controls poster="../assets/images/video-poster.jpg" style="width:100%;border-radius:10px;border:1px solid var(--border)">
+          <source src="../assets/videos/telescope-setup.mp4"  type="video/mp4">
+          <source src="../assets/videos/telescope-setup.webm" type="video/webm">
+          <p>Your browser doesn't support HTML5 video. <a href="../assets/videos/telescope-setup.mp4">Download the video instead</a>.</p>
+        </video>
+        <div class="video-caption">Video 1. Full telescope assembly demonstration — approx. 8 minutes.</div>
+      </div>
+
+      <!-- ─── SECTION: POLAR ALIGNMENT ─── -->
+      <h2 id="polar-alignment" data-section="Alignment">Polar alignment</h2>
+
+      <p><span class="keyword" data-term="polar alignment">Polar alignment</span> is the process of pointing your equatorial mount's polar axis precisely at the celestial pole. Once aligned, a single motor can track objects as the Earth rotates.</p>
+
+      <div class="callout info">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-body">
+          <div class="callout-title">Visual observing vs tracking</div>
+          For visual observing, a rough polar alignment (within 1–2°) is sufficient — you will just nudge the mount by hand occasionally. For astrophotography with exposures longer than 30 seconds, a precise polar alignment is essential.
+        </div>
+      </div>
+
+      <h3>Rough polar alignment (daytime)</h3>
+      <ol class="steps">
+        <li>Set the mount's latitude scale to your local latitude (Rochdale ≈ 53.6°N).</li>
+        <li>Using a compass, point the polar axis toward true north. Note: magnetic north differs from true north by roughly 2° west in the UK — compensate accordingly.</li>
+        <li>This gives a rough alignment good enough for casual visual observing.</li>
+      </ol>
+
+      <h3>Drift alignment (precise, for astrophotography)</h3>
+      <p>See the <a href="astrophotography.html#polar-alignment">polar alignment section in the astrophotography guide</a> for the full drift alignment procedure.</p>
+
+      <!-- ─── SECTION: FINDING FOCUS ─── -->
+      <h2 id="finding-focus" data-section="Focusing">Finding focus</h2>
+
+      <p>Point the telescope at a bright star or the Moon and rotate the focuser knob until the image sharpens to a point. This can take a few minutes if you have never focused the scope before.</p>
+
+      <blockquote>
+        "If the star looks like a ring of light (a doughnut shape) rather than a point, you are significantly out of focus. Keep turning the knob in one direction until it resolves to a tight disk, then a point."
+      </blockquote>
+
+      <ul>
+        <li>Always start with your <strong>lowest magnification eyepiece</strong> — it has the widest field and is easiest to focus.</li>
+        <li>If you cannot reach focus, check whether the eyepiece is fully seated in the focuser.</li>
+        <li>Very high magnifications are very sensitive to focus — a tiny adjustment makes a big difference.</li>
+      </ul>
+
+      <!-- ─── SECTION: DARK ADAPTATION ─── -->
+      <h2 id="dark-adaptation" data-section="Observing">Dark adaptation</h2>
+
+      <p>Your eyes need 20–30 minutes in full darkness to reach maximum sensitivity. This is called <span class="keyword" data-term="dark adaptation">dark adaptation</span> and can dramatically improve what you see, especially for faint objects.</p>
+
+      <div class="callout danger">
+        <span class="callout-icon">🔴</span>
+        <div class="callout-body">
+          <div class="callout-title">White light destroys night vision</div>
+          Even a brief flash of a phone screen or white torch will reset your dark adaptation and cost you 10–15 minutes. Use a red light only. Most astronomy apps have a red-mode. Tape red cellophane over your torch.
+        </div>
+      </div>
+
+      <!-- ─── SECTION: PACKING UP ─── -->
+      <h2 id="packing-up" data-section="End of session">Packing up</h2>
+
+      <ol class="steps">
+        <li>Remove and cap all eyepieces. Store them in the case before disassembling the telescope.</li>
+        <li>Point the tube horizontally to allow any dew to drip out rather than pool on the mirror.</li>
+        <li>Replace all dust caps on the objective and focuser.</li>
+        <li>Release the counterweight, slide it up the shaft, and lock it before lowering the shaft.</li>
+        <li>Detach the tube from the mount and pack it separately — never store a tube with strain on the focuser.</li>
+        <li>Wipe any visible dew from external surfaces with a lint-free cloth. Allow the scope to dry fully before storing in a bag.</li>
+        <li>Store in a dry, stable-temperature environment. Avoid car boots in winter — condensation on cold optics is the number one cause of damage.</li>
+      </ol>
+
+      <!-- PAGE NAVIGATION -->
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="../sections/eyepieces.html" class="page-nav-link prev">
+          <span class="page-nav-dir">← Previous</span>
+          <span class="page-nav-title">Eyepieces &amp; Accessories</span>
+        </a>
+        <a href="../sections/collimation.html" class="page-nav-link next">
+          <span class="page-nav-dir">Next →</span>
+          <span class="page-nav-title">Collimation</span>
+        </a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-text">© 2025 Telescope Club · Built with ♥ and hosted on GitHub Pages</div>
+      <div class="footer-links">
+        <a href="https://github.com/rabidkoala25/telescope-guide" target="_blank" rel="noopener">GitHub</a>
+        <a href="../appendix/glossary.html">Glossary</a>
+        <a href="../appendix/resources.html">Resources</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

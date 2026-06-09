@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Recommended apps, books, websites, and club links for telescope club members.">
+  <title>Club Resources — Stargazer's Handbook</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔭</text></svg>">
+</head>
+<body>
+
+<div class="progress-bar" id="progress-bar"></div>
+<div id="sidebar-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:89;display:none;"></div>
+
+<div class="site-wrapper">
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="../index.html" class="site-logo">
+        <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" stroke="#6b8cff" stroke-width="1.5" fill="none" opacity="0.3"/>
+          <circle cx="18" cy="18" r="6" fill="#6b8cff" opacity="0.8"/>
+          <circle cx="18" cy="6"  r="2" fill="#f0b84a"/>
+          <line x1="18" y1="18" x2="30" y2="8" stroke="#6b8cff" stroke-width="1" opacity="0.5"/>
+        </svg>
+        <span class="logo-text">Stargazer's Handbook<span class="logo-sub">Telescope Club</span></span>
+      </a>
+      <div class="header-search" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="search-input" class="search-input" placeholder="Search topics…" autocomplete="off" aria-label="Search the guide">
+        <div id="search-results" class="search-results-dropdown" role="listbox"></div>
+      </div>
+      <nav class="header-nav">
+        <a href="../index.html">Home</a>
+        <a href="../sections/setup.html">Quick Start</a>
+        <a href="../appendix/glossary.html">Glossary</a>
+        <a href="../appendix/resources.html">Resources</a>
+      </nav>
+      <button class="burger" id="burger" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <nav class="site-sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="nav-section">
+      <span class="nav-section-label">Getting Started</span>
+      <a href="../index.html" class="nav-item"><span class="nav-item-icon">🏠</span> Home</a>
+      <a href="../sections/choosing-telescope.html" class="nav-item"><span class="nav-item-icon">🔭</span> Choosing a Telescope</a>
+      <a href="../sections/mounts.html" class="nav-item"><span class="nav-item-icon">⚙️</span> Mounts</a>
+      <a href="../sections/eyepieces.html" class="nav-item"><span class="nav-item-icon">🔬</span> Eyepieces &amp; Accessories</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Procedures</span>
+      <a href="../sections/setup.html" class="nav-item"><span class="nav-item-icon">📋</span> Setup Guide</a>
+      <a href="../sections/collimation.html" class="nav-item"><span class="nav-item-icon">🎯</span> Collimation</a>
+      <a href="../sections/maintenance.html" class="nav-item"><span class="nav-item-icon">🔧</span> Maintenance &amp; Care</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Observing</span>
+      <a href="../sections/moon.html" class="nav-item"><span class="nav-item-icon">🌙</span> The Moon</a>
+      <a href="../sections/planets.html" class="nav-item"><span class="nav-item-icon">🪐</span> The Planets</a>
+      <a href="../sections/dso.html" class="nav-item"><span class="nav-item-icon">🌌</span> Deep Sky Objects</a>
+      <a href="../sections/star-hopping.html" class="nav-item"><span class="nav-item-icon">⭐</span> Star Hopping</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Appendix</span>
+      <a href="../appendix/glossary.html" class="nav-item"><span class="nav-item-icon">📖</span> Glossary</a>
+      <a href="../appendix/quick-reference.html" class="nav-item"><span class="nav-item-icon">📊</span> Quick Reference</a>
+      <a href="../appendix/resources.html" class="nav-item active"><span class="nav-item-icon">🔗</span> Club Resources</a>
+    </div>
+  </nav>
+
+  <main class="site-content" id="main-content" tabindex="-1">
+    <div class="content-inner">
+
+      <div class="page-hero">
+        <nav class="page-breadcrumb">
+          <a href="../index.html">Home</a> <span>›</span>
+          <span>Appendix</span> <span>›</span>
+          <span aria-current="page">Club Resources</span>
+        </nav>
+        <h1 class="page-title">Club Resources</h1>
+        <p class="page-subtitle">Recommended apps, books, websites, and club-specific links to support your observing.</p>
+      </div>
+
+      <h2 id="apps" data-section="Software">Planetarium apps &amp; software</h2>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>App / Software</th><th>Platform</th><th>Cost</th><th>Best for</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong><a href="https://stellarium.org" target="_blank" rel="noopener">Stellarium</a></strong></td>
+              <td>Windows, Mac, Linux, iOS, Android</td>
+              <td>Free (desktop) / Small fee (mobile)</td>
+              <td>General sky map, session planning, FOV simulation</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://skysafariastronomy.com" target="_blank" rel="noopener">SkySafari</a></strong></td>
+              <td>iOS, Android</td>
+              <td>Free / Pro paid</td>
+              <td>GoTo telescope control via Bluetooth, detailed object data</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://www.cartes-du-ciel.org" target="_blank" rel="noopener">Cartes du Ciel</a></strong></td>
+              <td>Windows, Mac, Linux</td>
+              <td>Free</td>
+              <td>Detailed chart printing, deep catalogue support</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://www.astroplanner.net" target="_blank" rel="noopener">AstroPlanner</a></strong></td>
+              <td>Windows, Mac</td>
+              <td>Paid</td>
+              <td>Session planning, observing logs, target lists</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://www.cloudynights.com/topic/395940-what-is-sharpcap/" target="_blank" rel="noopener">SharpCap</a></strong></td>
+              <td>Windows</td>
+              <td>Free / Pro subscription</td>
+              <td>Electronic-assisted astronomy (EAA), polar alignment</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="weather" data-section="Planning">Weather &amp; sky quality tools</h2>
+      <ul>
+        <li><a href="https://www.clearoutside.com" target="_blank" rel="noopener">Clear Outside</a> — UK-focused astronomical forecasting with seeing and transparency predictions</li>
+        <li><a href="https://www.meteoblue.com/en/weather/outdoorsports/seeing/" target="_blank" rel="noopener">Meteoblue Seeing</a> — Atmospheric seeing forecasts by location</li>
+        <li><a href="https://www.lightpollutionmap.info" target="_blank" rel="noopener">Light Pollution Map</a> — Interactive Bortle-scale map of the UK</li>
+        <li><a href="https://www.cloudynights.com/item/5455-clear-sky-chart" target="_blank" rel="noopener">Clear Sky Chart</a> — Hourly cloud and seeing forecasts</li>
+      </ul>
+
+      <h2 id="books" data-section="Books">Recommended books</h2>
+
+      <div class="callout tip">
+        <span class="callout-icon">📚</span>
+        <div class="callout-body">
+          <div class="callout-title">Club library</div>
+          The club holds copies of several of the books below. Ask at a meeting to borrow them. Members are also welcome to donate books to the library.
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>Turn Left at Orion</strong> — Consolmagno &amp; Davis. The definitive star-hopping guide for beginners. Essential.</li>
+        <li><strong>The Backyard Astronomer's Guide</strong> — Dickinson &amp; Dyer. Comprehensive overview of equipment and observing.</li>
+        <li><strong>Nightwatch</strong> — Terence Dickinson. Excellent introduction to astronomy and the night sky.</li>
+        <li><strong>Sky Atlas 2000.0</strong> — Wil Tirion. The standard field atlas for serious observers (26 large charts).</li>
+        <li><strong>The Cambridge Deep-Sky Album</strong> — Jack Newton &amp; Philip Teece. Beautiful photographs of DSOs.</li>
+        <li><strong>Making Every Photon Count</strong> — Steve Richards. UK-focused deep-sky imaging guide.</li>
+      </ul>
+
+      <h2 id="websites" data-section="Online">Useful websites</h2>
+      <ul>
+        <li><a href="https://www.cloudynights.com" target="_blank" rel="noopener">Cloudy Nights</a> — The world's largest amateur astronomy forum. Equipment reviews, technique discussions.</li>
+        <li><a href="https://www.britastro.org" target="_blank" rel="noopener">British Astronomical Association</a> — Observing sections, publications, and events.</li>
+        <li><a href="https://www.skyatnightmagazine.com" target="_blank" rel="noopener">Sky at Night Magazine</a> — Monthly targets, equipment news, BBC programme companion.</li>
+        <li><a href="https://apod.nasa.gov" target="_blank" rel="noopener">NASA APOD</a> — Astronomy Picture of the Day. Daily inspiration.</li>
+        <li><a href="https://www.heavens-above.com" target="_blank" rel="noopener">Heavens Above</a> — ISS pass times, satellite tracking, comet ephemerides.</li>
+        <li><a href="https://in-the-sky.org" target="_blank" rel="noopener">In-The-Sky.org</a> — Tonight's sky events, planet finder, rise/set times.</li>
+      </ul>
+
+      <h2 id="club-links" data-section="Club">Club links</h2>
+      <div class="callout info">
+        <span class="callout-icon">🔭</span>
+        <div class="callout-body">
+          <div class="callout-title">Update these links</div>
+          Replace the placeholder links below with your actual club website, social media, and contact details.
+        </div>
+      </div>
+      <ul>
+        <li><a href="#">Club website</a></li>
+        <li><a href="#">Meeting schedule and venue details</a></li>
+        <li><a href="#">WhatsApp / Slack / Discord group</a></li>
+        <li><a href="#">Dark sky site information and directions</a></li>
+        <li><a href="#">Equipment loan register</a></li>
+        <li><a href="https://github.com/rabidkoala25/telescope-guide">This guide's GitHub repository</a></li>
+      </ul>
+
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="../appendix/quick-reference.html" class="page-nav-link prev">
+          <span class="page-nav-dir">← Previous</span>
+          <span class="page-nav-title">Quick Reference</span>
+        </a>
+        <a href="../index.html" class="page-nav-link next">
+          <span class="page-nav-dir">↑ Back to</span>
+          <span class="page-nav-title">Home</span>
+        </a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-text">© 2025 Telescope Club · Built with ♥ and hosted on GitHub Pages</div>
+      <div class="footer-links">
+        <a href="https://github.com/rabidkoala25/telescope-guide" target="_blank" rel="noopener">GitHub</a>
+        <a href="../appendix/glossary.html">Glossary</a>
+        <a href="../appendix/resources.html">Resources</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

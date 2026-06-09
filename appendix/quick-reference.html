@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Handy reference tables, magnification calculator, and telescope formulae.">
+  <title>Quick Reference — Stargazer's Handbook</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔭</text></svg>">
+  <style>
+    .calc-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .calc-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--nebula), transparent);
+    }
+    .calc-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .calc-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 500px) { .calc-row { grid-template-columns: 1fr; } }
+    .calc-field label {
+      font-family: var(--font-display);
+      font-size: .78rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: .3rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .calc-field input, .calc-field select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: .5rem .85rem;
+      color: var(--body-text);
+      font-family: var(--font-display);
+      font-size: .95rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .calc-field input:focus, .calc-field select:focus { border-color: var(--nebula); }
+    .calc-results {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-top: .5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: .75rem;
+    }
+    .calc-result-item { text-align: center; }
+    .calc-result-value {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .calc-result-label {
+      font-family: var(--font-display);
+      font-size: .73rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress-bar"></div>
+<div id="sidebar-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:89;display:none;"></div>
+
+<div class="site-wrapper">
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="../index.html" class="site-logo">
+        <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" stroke="#6b8cff" stroke-width="1.5" fill="none" opacity="0.3"/>
+          <circle cx="18" cy="18" r="6" fill="#6b8cff" opacity="0.8"/>
+          <circle cx="18" cy="6"  r="2" fill="#f0b84a"/>
+          <line x1="18" y1="18" x2="30" y2="8" stroke="#6b8cff" stroke-width="1" opacity="0.5"/>
+        </svg>
+        <span class="logo-text">Stargazer's Handbook<span class="logo-sub">Telescope Club</span></span>
+      </a>
+      <div class="header-search" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="search-input" class="search-input" placeholder="Search topics…" autocomplete="off" aria-label="Search the guide">
+        <div id="search-results" class="search-results-dropdown" role="listbox"></div>
+      </div>
+      <nav class="header-nav">
+        <a href="../index.html">Home</a>
+        <a href="../sections/setup.html">Quick Start</a>
+        <a href="../appendix/glossary.html">Glossary</a>
+        <a href="../appendix/resources.html">Resources</a>
+      </nav>
+      <button class="burger" id="burger" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <nav class="site-sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="nav-section">
+      <span class="nav-section-label">Getting Started</span>
+      <a href="../index.html" class="nav-item"><span class="nav-item-icon">🏠</span> Home</a>
+      <a href="../sections/choosing-telescope.html" class="nav-item"><span class="nav-item-icon">🔭</span> Choosing a Telescope</a>
+      <a href="../sections/mounts.html" class="nav-item"><span class="nav-item-icon">⚙️</span> Mounts</a>
+      <a href="../sections/eyepieces.html" class="nav-item"><span class="nav-item-icon">🔬</span> Eyepieces &amp; Accessories</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Procedures</span>
+      <a href="../sections/setup.html" class="nav-item"><span class="nav-item-icon">📋</span> Setup Guide</a>
+      <a href="../sections/collimation.html" class="nav-item"><span class="nav-item-icon">🎯</span> Collimation</a>
+      <a href="../sections/maintenance.html" class="nav-item"><span class="nav-item-icon">🔧</span> Maintenance &amp; Care</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Observing</span>
+      <a href="../sections/moon.html" class="nav-item"><span class="nav-item-icon">🌙</span> The Moon</a>
+      <a href="../sections/planets.html" class="nav-item"><span class="nav-item-icon">🪐</span> The Planets</a>
+      <a href="../sections/dso.html" class="nav-item"><span class="nav-item-icon">🌌</span> Deep Sky Objects</a>
+      <a href="../sections/star-hopping.html" class="nav-item"><span class="nav-item-icon">⭐</span> Star Hopping</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Appendix</span>
+      <a href="../appendix/glossary.html" class="nav-item"><span class="nav-item-icon">📖</span> Glossary</a>
+      <a href="../appendix/quick-reference.html" class="nav-item active"><span class="nav-item-icon">📊</span> Quick Reference</a>
+      <a href="../appendix/resources.html" class="nav-item"><span class="nav-item-icon">🔗</span> Club Resources</a>
+    </div>
+  </nav>
+
+  <main class="site-content" id="main-content" tabindex="-1">
+    <div class="content-inner">
+
+      <div class="page-hero">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a> <span>›</span>
+          <span>Appendix</span> <span>›</span>
+          <span aria-current="page">Quick Reference</span>
+        </nav>
+        <h1 class="page-title">Quick Reference</h1>
+        <p class="page-subtitle">Handy tables, formulae, and an interactive calculator to use at the eyepiece.</p>
+      </div>
+
+      <div class="toc-box">
+        <div class="toc-label">📋 On this page</div>
+        <ol class="toc-list">
+          <li><a href="#formulae">Key formulae</a></li>
+          <li><a href="#calculator">Magnification calculator</a></li>
+          <li><a href="#eyepiece-table">Eyepiece magnification table</a></li>
+          <li><a href="#planets">Planet reference</a></li>
+          <li><a href="#bortle">Bortle scale</a></li>
+        </ol>
+      </div>
+
+      <!-- FORMULAE -->
+      <h2 id="formulae" data-section="Formulae">Key formulae</h2>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>What to calculate</th><th>Formula</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Magnification</strong></td><td><code>Telescope FL ÷ Eyepiece FL</code></td><td>1000mm ÷ 25mm = 40×</td></tr>
+            <tr><td><strong>True field of view</strong></td><td><code>AFOV ÷ Magnification</code></td><td>52° ÷ 40× = 1.3°</td></tr>
+            <tr><td><strong>Exit pupil</strong></td><td><code>Aperture ÷ Magnification</code></td><td>100mm ÷ 40× = 2.5mm</td></tr>
+            <tr><td><strong>Lowest useful magnification</strong></td><td><code>Aperture (mm) ÷ 7</code></td><td>100mm ÷ 7 ≈ 14×</td></tr>
+            <tr><td><strong>Highest useful magnification</strong></td><td><code>Aperture (mm) × 2</code></td><td>100mm × 2 = 200×</td></tr>
+            <tr><td><strong>Dawes limit (resolution)</strong></td><td><code>116 ÷ Aperture (mm) arcsec</code></td><td>116 ÷ 100mm = 1.16"</td></tr>
+            <tr><td><strong>Limiting magnitude</strong></td><td><code>7.5 + 5 × log(aperture mm / 6)</code></td><td>100mm → mag 13.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE CALCULATOR -->
+      <h2 id="calculator" data-section="Calculator">Magnification calculator</h2>
+      <p>Enter your telescope and eyepiece details to calculate key values instantly.</p>
+
+      <div class="calc-box">
+        <div class="calc-title">🔭 Telescope + Eyepiece Calculator</div>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label for="c-scope-fl">Telescope focal length (mm)</label>
+            <input type="number" id="c-scope-fl" value="1000" min="100" max="5000" step="10">
+          </div>
+          <div class="calc-field">
+            <label for="c-scope-ap">Telescope aperture (mm)</label>
+            <input type="number" id="c-scope-ap" value="100" min="50" max="600" step="5">
+          </div>
+          <div class="calc-field">
+            <label for="c-ep-fl">Eyepiece focal length (mm)</label>
+            <input type="number" id="c-ep-fl" value="25" min="2" max="55" step="1">
+          </div>
+          <div class="calc-field">
+            <label for="c-ep-afov">Eyepiece AFOV (°)</label>
+            <input type="number" id="c-ep-afov" value="52" min="30" max="110" step="1">
+          </div>
+        </div>
+        <div class="calc-results" id="calc-results">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <!-- EYEPIECE TABLE -->
+      <h2 id="eyepiece-table" data-section="Eyepiece table">Eyepiece magnification table</h2>
+      <p>Magnifications for common eyepiece focal lengths across different telescope focal lengths:</p>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Eyepiece</th>
+              <th>600mm scope</th>
+              <th>900mm scope</th>
+              <th>1200mm scope</th>
+              <th>1800mm scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>40mm</td><td>15×</td><td>22×</td><td>30×</td><td>45×</td></tr>
+            <tr><td>32mm</td><td>19×</td><td>28×</td><td>38×</td><td>56×</td></tr>
+            <tr><td>25mm</td><td>24×</td><td>36×</td><td>48×</td><td>72×</td></tr>
+            <tr><td>20mm</td><td>30×</td><td>45×</td><td>60×</td><td>90×</td></tr>
+            <tr><td>15mm</td><td>40×</td><td>60×</td><td>80×</td><td>120×</td></tr>
+            <tr><td>10mm</td><td>60×</td><td>90×</td><td>120×</td><td>180×</td></tr>
+            <tr><td>6mm</td><td>100×</td><td>150×</td><td>200×</td><td>300×</td></tr>
+            <tr><td>4mm</td><td>150×</td><td>225×</td><td>300×</td><td>450×</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PLANET REFERENCE -->
+      <h2 id="planets" data-section="Planets">Planet quick reference</h2>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Planet</th><th>Best feature</th><th>Min useful mag</th><th>Opposition period</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>🌕 Moon</td><td>Craters, terminator</td><td>30–50×</td><td>Monthly full moon</td><td>Use a Moon filter at full</td></tr>
+            <tr><td>☿ Mercury</td><td>Phases (gibbous–crescent)</td><td>100×</td><td>Elongation only</td><td>Observe near dusk/dawn</td></tr>
+            <tr><td>♀ Venus</td><td>Phases</td><td>80×</td><td>Elongation only</td><td>Brilliant even in day</td></tr>
+            <tr><td>♂ Mars</td><td>Polar caps, dark markings</td><td>150×</td><td>~26 months</td><td>Best near perihelic opp.</td></tr>
+            <tr><td>♃ Jupiter</td><td>Belts, GRS, 4 moons</td><td>100×</td><td>~13 months</td><td>Excellent in any scope</td></tr>
+            <tr><td>♄ Saturn</td><td>Rings, Cassini div., Titan</td><td>100×</td><td>~12.5 months</td><td>Most impressive object</td></tr>
+            <tr><td>♅ Uranus</td><td>Blue-green disk</td><td>150×</td><td>~12 months</td><td>Needs 80mm+; tiny disk</td></tr>
+            <tr><td>♆ Neptune</td><td>Faint blue point</td><td>200×</td><td>~12 months</td><td>Binoculars show it; 150mm+ for disk</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- BORTLE SCALE -->
+      <h2 id="bortle" data-section="Sky quality">Bortle dark-sky scale</h2>
+      <p>A measure of the night sky's brightness, from 1 (darkest) to 9 (inner city). Affects what deep-sky objects are visible.</p>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Class</th><th>Description</th><th>Limiting magnitude</th><th>Milky Way?</th></tr></thead>
+          <tbody>
+            <tr style="background:rgba(74,222,128,.04)"><td><strong>1</strong></td><td>Excellent dark sky site</td><td>7.6–8.0</td><td>Zodiacal light, gegenschein</td></tr>
+            <tr><td><strong>2</strong></td><td>Truly dark site</td><td>7.1–7.5</td><td>Complex with dark lanes</td></tr>
+            <tr><td><strong>3</strong></td><td>Rural sky</td><td>6.6–7.0</td><td>Well structured</td></tr>
+            <tr><td><strong>4</strong></td><td>Rural/suburban transition</td><td>6.1–6.5</td><td>Still impressive</td></tr>
+            <tr><td><strong>5</strong></td><td>Suburban sky</td><td>5.6–6.0</td><td>Bright, washed out</td></tr>
+            <tr><td><strong>6</strong></td><td>Bright suburban sky</td><td>5.1–5.5</td><td>Faint traces only</td></tr>
+            <tr><td><strong>7</strong></td><td>Suburban/urban transition</td><td>4.6–5.0</td><td>Not visible</td></tr>
+            <tr style="background:rgba(255,107,107,.04)"><td><strong>8</strong></td><td>City sky</td><td>4.1–4.5</td><td>Not visible</td></tr>
+            <tr style="background:rgba(255,107,107,.06)"><td><strong>9</strong></td><td>Inner city sky</td><td>&lt;4.0</td><td>Not visible</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-body">
+          <div class="callout-title">Rochdale typical sky</div>
+          The club's usual observing sites range from Bortle 5–6 in town to Bortle 3–4 at our dark-sky site at [INSERT LOCATION]. Check the <a href="https://www.lightpollutionmap.info" target="_blank" rel="noopener">Light Pollution Map</a> before choosing your site.
+        </div>
+      </div>
+
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="../appendix/glossary.html" class="page-nav-link prev">
+          <span class="page-nav-dir">← Previous</span>
+          <span class="page-nav-title">Glossary</span>
+        </a>
+        <a href="../appendix/resources.html" class="page-nav-link next">
+          <span class="page-nav-dir">Next →</span>
+          <span class="page-nav-title">Club Resources</span>
+        </a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-text">© 2025 Telescope Club · Built with ♥ and hosted on GitHub Pages</div>
+      <div class="footer-links">
+        <a href="https://github.com/rabidkoala25/telescope-guide" target="_blank" rel="noopener">GitHub</a>
+        <a href="../appendix/glossary.html">Glossary</a>
+        <a href="../appendix/resources.html">Resources</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+<script src="../assets/js/main.js"></script>
+<script>
+  // Magnification calculator
+  function calcUpdate() {
+    const fl   = parseFloat(document.getElementById('c-scope-fl').value)  || 0;
+    const ap   = parseFloat(document.getElementById('c-scope-ap').value)  || 0;
+    const efl  = parseFloat(document.getElementById('c-ep-fl').value)     || 0;
+    const afov = parseFloat(document.getElementById('c-ep-afov').value)   || 0;
+    if (!fl || !ap || !efl || !afov) return;
+
+    const mag  = fl / efl;
+    const tfov = (afov / mag).toFixed(2);
+    const exit = (ap / mag).toFixed(1);
+    const minMag = (ap / 7).toFixed(0);
+    const maxMag = (ap * 2).toFixed(0);
+
+    document.getElementById('calc-results').innerHTML = `
+      <div class="calc-result-item">
+        <span class="calc-result-value">${mag.toFixed(0)}×</span>
+        <span class="calc-result-label">Magnification</span>
+      </div>
+      <div class="calc-result-item">
+        <span class="calc-result-value">${tfov}°</span>
+        <span class="calc-result-label">True field of view</span>
+      </div>
+      <div class="calc-result-item">
+        <span class="calc-result-value">${exit}mm</span>
+        <span class="calc-result-label">Exit pupil</span>
+      </div>
+      <div class="calc-result-item">
+        <span class="calc-result-value">${minMag}–${maxMag}×</span>
+        <span class="calc-result-label">Useful range</span>
+      </div>
+    `;
+  }
+
+  document.querySelectorAll('#c-scope-fl,#c-scope-ap,#c-ep-fl,#c-ep-afov')
+    .forEach(el => el.addEventListener('input', calcUpdate));
+  calcUpdate();
+</script>
+</body>
+</html>

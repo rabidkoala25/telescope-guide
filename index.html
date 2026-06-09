@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A comprehensive telescope setup and observing guide for our astronomy club.">
+  <title>Stargazer's Handbook — Telescope Club Guide</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔭</text></svg>">
+</head>
+<body>
+
+<!-- READING PROGRESS BAR -->
+<div class="progress-bar" id="progress-bar"></div>
+
+<!-- SIDEBAR MOBILE OVERLAY -->
+<div id="sidebar-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:89;display:none;" onclick="this.style.display='none'"></div>
+
+<div class="site-wrapper">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="Telescope Club Guide Home">
+        <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" stroke="#6b8cff" stroke-width="1.5" fill="none" opacity="0.3"/>
+          <circle cx="18" cy="18" r="6" fill="#6b8cff" opacity="0.8"/>
+          <circle cx="18" cy="6"  r="2" fill="#f0b84a"/>
+          <circle cx="30" cy="13" r="1.5" fill="#fff" opacity="0.6"/>
+          <circle cx="8"  cy="26" r="1"   fill="#fff" opacity="0.4"/>
+          <line x1="18" y1="18" x2="30" y2="8" stroke="#6b8cff" stroke-width="1" opacity="0.5"/>
+        </svg>
+        <span class="logo-text">
+          Stargazer's Handbook
+          <span class="logo-sub">Telescope Club</span>
+        </span>
+      </a>
+
+      <div class="header-search" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search topics, keywords…"
+          autocomplete="off"
+          aria-label="Search the guide"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        >
+        <div id="search-results" class="search-results-dropdown" role="listbox" aria-label="Search results"></div>
+      </div>
+
+      <nav class="header-nav" aria-label="Site navigation">
+        <a href="index.html">Home</a>
+        <a href="sections/setup.html">Quick Start</a>
+        <a href="appendix/glossary.html">Glossary</a>
+        <a href="appendix/resources.html">Resources</a>
+      </nav>
+
+      <button class="burger" id="burger" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation menu">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <nav class="site-sidebar" id="sidebar" aria-label="Main navigation">
+
+    <div class="nav-section">
+      <span class="nav-section-label">Getting Started</span>
+      <a href="index.html" class="nav-item">
+        <span class="nav-item-icon">🏠</span> Home
+      </a>
+      <a href="sections/choosing-telescope.html" class="nav-item">
+        <span class="nav-item-icon">🔭</span> Choosing a Telescope
+      </a>
+      <a href="sections/mounts.html" class="nav-item">
+        <span class="nav-item-icon">⚙️</span> Mounts
+      </a>
+      <a href="sections/eyepieces.html" class="nav-item">
+        <span class="nav-item-icon">🔬</span> Eyepieces &amp; Accessories
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-section-label">Procedures</span>
+      <a href="sections/setup.html" class="nav-item">
+        <span class="nav-item-icon">📋</span> Setup Guide
+      </a>
+      <a href="sections/collimation.html" class="nav-item">
+        <span class="nav-item-icon">🎯</span> Collimation
+      </a>
+      <a href="sections/maintenance.html" class="nav-item">
+        <span class="nav-item-icon">🔧</span> Maintenance &amp; Care
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-section-label">Observing</span>
+      <a href="sections/moon.html" class="nav-item">
+        <span class="nav-item-icon">🌙</span> The Moon
+      </a>
+      <a href="sections/planets.html" class="nav-item">
+        <span class="nav-item-icon">🪐</span> The Planets
+      </a>
+      <a href="sections/dso.html" class="nav-item">
+        <span class="nav-item-icon">🌌</span> Deep Sky Objects
+      </a>
+      <a href="sections/star-hopping.html" class="nav-item">
+        <span class="nav-item-icon">⭐</span> Star Hopping
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-section-label">Photography</span>
+      <a href="sections/astrophotography.html" class="nav-item">
+        <span class="nav-item-icon">📷</span> Astrophotography Basics
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-section-label">Appendix</span>
+      <a href="appendix/glossary.html" class="nav-item">
+        <span class="nav-item-icon">📖</span> Glossary
+      </a>
+      <a href="appendix/quick-reference.html" class="nav-item">
+        <span class="nav-item-icon">📊</span> Quick Reference
+      </a>
+      <a href="appendix/resources.html" class="nav-item">
+        <span class="nav-item-icon">🔗</span> Club Resources
+      </a>
+    </div>
+
+  </nav>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <main class="site-content" id="main-content" tabindex="-1">
+    <div class="content-inner">
+
+      <!-- HERO -->
+      <div class="page-hero">
+        <div class="page-title">The Stargazer's Handbook</div>
+        <div class="page-subtitle">A complete field guide to telescope setup, operation, and celestial observing — written by club members, for club members.</div>
+        <div class="page-meta">
+          <span class="page-meta-item">📅 Last updated: <time datetime="2025-01-01">January 2025</time></span>
+          <span class="page-meta-item">📄 15 sections</span>
+          <span class="page-meta-item">🔭 All skill levels</span>
+        </div>
+      </div>
+
+      <!-- QUICK START CARDS -->
+      <h2 id="quick-start" data-section="Navigate">Where would you like to begin?</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin:1.5rem 0 2.5rem">
+
+        <a href="sections/choosing-telescope.html" style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-decoration:none;transition:border-color .2s,transform .2s;display:block;" onmouseover="this.style.borderColor='var(--nebula)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+          <div style="font-size:2rem;margin-bottom:.5rem">🔭</div>
+          <div style="font-family:var(--font-display);font-weight:600;color:var(--heading);margin-bottom:.3rem">New to telescopes?</div>
+          <div style="font-size:.85rem;color:var(--muted)">Start with choosing and understanding your first telescope.</div>
+        </a>
+
+        <a href="sections/setup.html" style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-decoration:none;transition:border-color .2s,transform .2s;display:block;" onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+          <div style="font-size:2rem;margin-bottom:.5rem">📋</div>
+          <div style="font-family:var(--font-display);font-weight:600;color:var(--heading);margin-bottom:.3rem">Setting up tonight?</div>
+          <div style="font-size:.85rem;color:var(--muted)">Step-by-step telescope assembly and alignment guide.</div>
+        </a>
+
+        <a href="sections/planets.html" style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-decoration:none;transition:border-color .2s,transform .2s;display:block;" onmouseover="this.style.borderColor='var(--nebula)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+          <div style="font-size:2rem;margin-bottom:.5rem">🪐</div>
+          <div style="font-family:var(--font-display);font-weight:600;color:var(--heading);margin-bottom:.3rem">Observe the planets</div>
+          <div style="font-size:.85rem;color:var(--muted)">What to look for on Saturn, Jupiter, Mars and more.</div>
+        </a>
+
+        <a href="appendix/quick-reference.html" style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-decoration:none;transition:border-color .2s,transform .2s;display:block;" onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+          <div style="font-size:2rem;margin-bottom:.5rem">📊</div>
+          <div style="font-family:var(--font-display);font-weight:600;color:var(--heading);margin-bottom:.3rem">Quick reference</div>
+          <div style="font-size:.85rem;color:var(--muted)">Magnification tables, eyepiece charts, and formulae.</div>
+        </a>
+
+      </div>
+
+      <!-- FULL TABLE OF CONTENTS -->
+      <div class="toc-box">
+        <div class="toc-label">📚 Full Table of Contents</div>
+        <ol class="toc-list">
+          <li><a href="sections/choosing-telescope.html">Choosing Your First Telescope</a>
+            <ol class="toc-sub">
+              <li><a href="sections/choosing-telescope.html#types">Types of telescopes</a></li>
+              <li><a href="sections/choosing-telescope.html#aperture">Understanding aperture</a></li>
+              <li><a href="sections/choosing-telescope.html#budget">Budget guide</a></li>
+            </ol>
+          </li>
+          <li><a href="sections/mounts.html">Telescope Mounts</a></li>
+          <li><a href="sections/eyepieces.html">Eyepieces and Accessories</a></li>
+          <li><a href="sections/setup.html">Setting Up Your Telescope</a></li>
+          <li><a href="sections/collimation.html">Collimation</a></li>
+          <li><a href="sections/moon.html">Observing the Moon</a></li>
+          <li><a href="sections/planets.html">Observing the Planets</a></li>
+          <li><a href="sections/dso.html">Deep Sky Objects</a></li>
+          <li><a href="sections/star-hopping.html">Star Hopping</a></li>
+          <li><a href="sections/astrophotography.html">Astrophotography Basics</a></li>
+          <li><a href="sections/maintenance.html">Maintenance and Care</a></li>
+          <li><a href="appendix/glossary.html">Appendix A — Glossary</a></li>
+          <li><a href="appendix/quick-reference.html">Appendix B — Quick Reference</a></li>
+          <li><a href="appendix/resources.html">Appendix C — Club Resources</a></li>
+        </ol>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-body">
+          <div class="callout-title">How to use this guide</div>
+          Use the sidebar to navigate between sections, or the search bar above to find specific topics.
+          Highlighted <span class="keyword" data-term="aperture">terms like this</span> have inline definitions —
+          hover or tap them to reveal the glossary entry. Every page has a full glossary link in the appendix.
+        </div>
+      </div>
+
+      <hr>
+
+      <!-- ABOUT SECTION -->
+      <h2 id="about" data-section="About this guide">About this handbook</h2>
+      <p>This guide was written and maintained by members of the club. It is intended to be a living document — if you notice anything outdated or have a tip to add, please speak to a committee member or submit a pull request on GitHub.</p>
+      <p>The guide covers everything from purchasing your first telescope through to intermediate astrophotography. Whether you are preparing for your first observing session or troubleshooting a collimation problem at a dark sky site, there should be something here for you.</p>
+
+    </div>
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-text">© 2025 Telescope Club · Built with ♥ and hosted on GitHub Pages</div>
+      <div class="footer-links">
+        <a href="https://github.com/rabidkoala25/telescope-guide" target="_blank" rel="noopener">GitHub</a>
+        <a href="appendix/glossary.html">Glossary</a>
+        <a href="appendix/resources.html">Resources</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview"></div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

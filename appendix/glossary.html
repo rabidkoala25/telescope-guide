@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Definitions of all key astronomy and telescope terms used in the Telescope Club guide.">
+  <title>Glossary — Stargazer's Handbook</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔭</text></svg>">
+  <style>
+    .glossary-filter {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      color: var(--body-text);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      outline: none;
+      margin-bottom: 2rem;
+      transition: border-color .2s;
+    }
+    .glossary-filter:focus { border-color: var(--nebula); box-shadow: 0 0 0 3px rgba(107,140,255,.15); }
+    .glossary-letter {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--nebula);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: .3rem;
+      margin: 2.5rem 0 .75rem;
+    }
+    .glossary-entry {
+      margin-bottom: 1.25rem;
+      padding-left: .75rem;
+      border-left: 2px solid var(--border);
+      transition: border-color .2s;
+    }
+    .glossary-entry:hover { border-color: var(--nebula-dim); }
+    .glossary-term {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--heading);
+      font-size: 1rem;
+      display: inline-block;
+      margin-bottom: .2rem;
+    }
+    .glossary-term-link {
+      font-size: .7rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      margin-left: .5rem;
+      text-decoration: none;
+    }
+    .glossary-def {
+      color: var(--body-text);
+      font-size: .95rem;
+      line-height: 1.65;
+    }
+    .glossary-see {
+      font-size: .82rem;
+      color: var(--muted);
+      font-family: var(--font-display);
+      margin-top: .2rem;
+    }
+    .glossary-see a { color: var(--nebula); }
+    .alpha-nav {
+      display: flex; flex-wrap: wrap; gap: .3rem;
+      margin-bottom: 1.5rem;
+    }
+    .alpha-nav a {
+      font-family: var(--font-mono);
+      font-size: .8rem;
+      padding: .25rem .5rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all .15s;
+    }
+    .alpha-nav a:hover { color: var(--heading); border-color: var(--nebula); }
+    .glossary-hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress-bar"></div>
+<div id="sidebar-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:89;display:none;"></div>
+
+<div class="site-wrapper">
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="../index.html" class="site-logo">
+        <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" stroke="#6b8cff" stroke-width="1.5" fill="none" opacity="0.3"/>
+          <circle cx="18" cy="18" r="6" fill="#6b8cff" opacity="0.8"/>
+          <circle cx="18" cy="6"  r="2" fill="#f0b84a"/>
+          <line x1="18" y1="18" x2="30" y2="8" stroke="#6b8cff" stroke-width="1" opacity="0.5"/>
+        </svg>
+        <span class="logo-text">Stargazer's Handbook<span class="logo-sub">Telescope Club</span></span>
+      </a>
+      <div class="header-search" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="search-input" class="search-input" placeholder="Search topics, keywords…" autocomplete="off" aria-label="Search the guide">
+        <div id="search-results" class="search-results-dropdown" role="listbox"></div>
+      </div>
+      <nav class="header-nav">
+        <a href="../index.html">Home</a>
+        <a href="../sections/setup.html">Quick Start</a>
+        <a href="../appendix/glossary.html">Glossary</a>
+        <a href="../appendix/resources.html">Resources</a>
+      </nav>
+      <button class="burger" id="burger" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <nav class="site-sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="nav-section">
+      <span class="nav-section-label">Getting Started</span>
+      <a href="../index.html" class="nav-item"><span class="nav-item-icon">🏠</span> Home</a>
+      <a href="../sections/choosing-telescope.html" class="nav-item"><span class="nav-item-icon">🔭</span> Choosing a Telescope</a>
+      <a href="../sections/mounts.html" class="nav-item"><span class="nav-item-icon">⚙️</span> Mounts</a>
+      <a href="../sections/eyepieces.html" class="nav-item"><span class="nav-item-icon">🔬</span> Eyepieces &amp; Accessories</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Procedures</span>
+      <a href="../sections/setup.html" class="nav-item"><span class="nav-item-icon">📋</span> Setup Guide</a>
+      <a href="../sections/collimation.html" class="nav-item"><span class="nav-item-icon">🎯</span> Collimation</a>
+      <a href="../sections/maintenance.html" class="nav-item"><span class="nav-item-icon">🔧</span> Maintenance &amp; Care</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Observing</span>
+      <a href="../sections/moon.html" class="nav-item"><span class="nav-item-icon">🌙</span> The Moon</a>
+      <a href="../sections/planets.html" class="nav-item"><span class="nav-item-icon">🪐</span> The Planets</a>
+      <a href="../sections/dso.html" class="nav-item"><span class="nav-item-icon">🌌</span> Deep Sky Objects</a>
+      <a href="../sections/star-hopping.html" class="nav-item"><span class="nav-item-icon">⭐</span> Star Hopping</a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-section-label">Appendix</span>
+      <a href="../appendix/glossary.html" class="nav-item active"><span class="nav-item-icon">📖</span> Glossary</a>
+      <a href="../appendix/quick-reference.html" class="nav-item"><span class="nav-item-icon">📊</span> Quick Reference</a>
+      <a href="../appendix/resources.html" class="nav-item"><span class="nav-item-icon">🔗</span> Club Resources</a>
+    </div>
+  </nav>
+
+  <main class="site-content" id="main-content" tabindex="-1">
+    <div class="content-inner">
+
+      <div class="page-hero">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a> <span>›</span>
+          <span>Appendix</span> <span>›</span>
+          <span aria-current="page">Glossary</span>
+        </nav>
+        <h1 class="page-title">Glossary</h1>
+        <p class="page-subtitle">Definitions of every key term used in the handbook — from aperture to zenith.</p>
+      </div>
+
+      <!-- Alphabetical navigation -->
+      <nav class="alpha-nav" aria-label="Jump to letter">
+        <a href="#A">A</a><a href="#B">B</a><a href="#C">C</a><a href="#D">D</a>
+        <a href="#E">E</a><a href="#F">F</a><a href="#G">G</a><a href="#H">H</a>
+        <a href="#I">I</a><a href="#L">L</a><a href="#M">M</a><a href="#N">N</a>
+        <a href="#O">O</a><a href="#P">P</a><a href="#R">R</a><a href="#S">S</a>
+        <a href="#T">T</a><a href="#Z">Z</a>
+      </nav>
+
+      <!-- Live filter -->
+      <input
+        type="search"
+        class="glossary-filter"
+        id="glossary-filter"
+        placeholder="Filter terms… e.g. 'focal' or 'mount'"
+        aria-label="Filter glossary entries"
+      >
+
+      <!-- ── A ── -->
+      <div class="glossary-letter" id="A">A</div>
+
+      <div class="glossary-entry" id="aperture" data-term="aperture">
+        <span class="glossary-term">Aperture <a class="glossary-term-link" href="#aperture">#aperture</a></span>
+        <p class="glossary-def">The diameter of a telescope's primary light-gathering element — the lens in a refractor or the primary mirror in a reflector. Aperture is the single most important specification of a telescope: it determines how much light is collected, the maximum resolution possible, and the faintest objects that can be seen. A telescope with twice the aperture collects four times as much light.</p>
+        <p class="glossary-see">See also: <a href="#focal-ratio">focal ratio</a>, <a href="#resolution">resolution</a></p>
+      </div>
+
+      <div class="glossary-entry" id="altazimuth" data-term="altazimuth">
+        <span class="glossary-term">Altazimuth mount <a class="glossary-term-link" href="#altazimuth">#altazimuth</a></span>
+        <p class="glossary-def">A simple two-axis mount that moves a telescope up and down (altitude) and left and right (azimuth). Easy to use and set up, but requires two manual adjustments to track an object across the sky. Computerised GoTo versions can track automatically by combining both motions.</p>
+        <p class="glossary-see">See also: <a href="#equatorial">equatorial mount</a>, <a href="#goto">GoTo mount</a></p>
+      </div>
+
+      <div class="glossary-entry" id="afov" data-term="AFOV">
+        <span class="glossary-term">AFOV (Apparent Field of View) <a class="glossary-term-link" href="#afov">#afov</a></span>
+        <p class="glossary-def">The angular diameter of the field visible when you look through an eyepiece alone, without a telescope. Typically ranges from 40° (narrow, Plössl style) to 100° (wide-angle, Nagler/ETHOS style). Higher AFOV gives a more immersive "spacewalk" experience but usually means a higher price. AFOV is a fixed property of the eyepiece, not the telescope.</p>
+      </div>
+
+      <div class="glossary-entry" id="averted-vision" data-term="averted vision">
+        <span class="glossary-term">Averted vision <a class="glossary-term-link" href="#averted-vision">#averted-vision</a></span>
+        <p class="glossary-def">A technique for seeing faint objects by looking slightly to one side of them rather than directly at them. The centre of the retina (the fovea) is densest in cone cells, which are poor in low light. The surrounding region has more rod cells, which are more sensitive to dim light. Looking 10–20° away from a faint nebula often makes it visible when direct gaze cannot.</p>
+      </div>
+
+      <!-- ── B ── -->
+      <div class="glossary-letter" id="B">B</div>
+
+      <div class="glossary-entry" id="barlow" data-term="barlow">
+        <span class="glossary-term">Barlow lens <a class="glossary-term-link" href="#barlow">#barlow</a></span>
+        <p class="glossary-def">A diverging (negative) lens placed between the focuser and the eyepiece that increases the effective focal length of the telescope, multiplying the magnification — typically by 2× or 3×. A good Barlow effectively doubles the number of useful magnifications in your eyepiece collection. Quality varies significantly; a poor Barlow can degrade image sharpness.</p>
+      </div>
+
+      <!-- ── C ── -->
+      <div class="glossary-letter" id="C">C</div>
+
+      <div class="glossary-entry" id="catadioptric" data-term="catadioptric">
+        <span class="glossary-term">Catadioptric telescope <a class="glossary-term-link" href="#catadioptric">#catadioptric</a></span>
+        <p class="glossary-def">A telescope design combining both lenses (refraction) and mirrors (reflection) to fold the optical path into a compact tube. Common types include the Schmidt-Cassegrain (SCT) and Maksutov-Cassegrain (Mak). Catadioptrics are versatile and portable for their aperture but typically more expensive than a pure reflector of the same size.</p>
+      </div>
+
+      <div class="glossary-entry" id="collimation" data-term="collimation">
+        <span class="glossary-term">Collimation <a class="glossary-term-link" href="#collimation">#collimation</a></span>
+        <p class="glossary-def">The alignment of all optical elements in a telescope so they share a common optical axis. Reflectors and catadioptric telescopes need periodic collimation; refractors are factory-sealed and rarely need it. Poor collimation produces blurry, asymmetric star images — a perfectly collimated telescope gives tight, round star images and the sharpest planetary detail possible.</p>
+        <p class="glossary-see">Full guide: <a href="../sections/collimation.html">Collimation procedure</a></p>
+      </div>
+
+      <!-- ── D ── -->
+      <div class="glossary-letter" id="D">D</div>
+
+      <div class="glossary-entry" id="dark-adaptation" data-term="dark adaptation">
+        <span class="glossary-term">Dark adaptation <a class="glossary-term-link" href="#dark-adaptation">#dark-adaptation</a></span>
+        <p class="glossary-def">The physiological process by which the eye increases its sensitivity to faint light after being in darkness. Rods (low-light receptors) require 20–30 minutes to reach full sensitivity, involving a chemical change in rhodopsin (visual purple). Full dark adaptation can increase sensitivity by a factor of 100,000 compared with bright daylight. Even brief white-light exposure resets the process.</p>
+      </div>
+
+      <div class="glossary-entry" id="dobsonian" data-term="dobsonian">
+        <span class="glossary-term">Dobsonian <a class="glossary-term-link" href="#dobsonian">#dobsonian</a></span>
+        <p class="glossary-def">A large-aperture Newtonian reflector mounted on a simple, low-cost wooden rocker-box altazimuth mount, pioneered by John Dobson. Dobsonians offer the most aperture per pound of any telescope type and are excellent for visual deep-sky observing. They have no built-in tracking but are easy to push by hand. Popular sizes range from 6" to 20"+ aperture.</p>
+      </div>
+
+      <div class="glossary-entry" id="dso" data-term="dso">
+        <span class="glossary-term">DSO (Deep Sky Object) <a class="glossary-term-link" href="#dso">#dso</a></span>
+        <p class="glossary-def">Any astronomical object beyond our Solar System: nebulae (clouds of gas and dust), galaxies (collections of billions of stars), and star clusters (open or globular). DSOs generally require dark skies and are more rewarding in larger apertures. The Messier and NGC catalogues are the most commonly used lists for amateur observers.</p>
+      </div>
+
+      <!-- ── E ── -->
+      <div class="glossary-letter" id="E">E</div>
+
+      <div class="glossary-entry" id="equatorial" data-term="equatorial">
+        <span class="glossary-term">Equatorial mount <a class="glossary-term-link" href="#equatorial">#equatorial</a></span>
+        <p class="glossary-def">A mount with one axis (the polar axis) aligned parallel to Earth's rotational axis, pointing at the celestial pole. Once a celestial object is centred, the mount needs to rotate only about this single axis to track the object. A simple motor on the polar axis provides automatic tracking. Required for serious astrophotography. More complex to set up than an alt-az mount.</p>
+        <p class="glossary-see">See also: <a href="#polar-alignment">polar alignment</a></p>
+      </div>
+
+      <div class="glossary-entry" id="eyepiece" data-term="eyepiece">
+        <span class="glossary-term">Eyepiece <a class="glossary-term-link" href="#eyepiece">#eyepiece</a></span>
+        <p class="glossary-def">The interchangeable optical unit you look through. The eyepiece focal length (in mm) and the telescope focal length together determine magnification: Magnification = Telescope focal length ÷ Eyepiece focal length. Common designs include Plössl (good all-round), Nagler/Ethos (ultra-wide), and Orthoскопic (very sharp, for planets). Standard barrel diameters are 1.25" and 2".</p>
+        <p class="glossary-see">Full guide: <a href="../sections/eyepieces.html">Eyepieces &amp; accessories</a></p>
+      </div>
+
+      <div class="glossary-entry" id="eye-relief" data-term="eye relief">
+        <span class="glossary-term">Eye relief <a class="glossary-term-link" href="#eye-relief">#eye-relief</a></span>
+        <p class="glossary-def">The distance in millimetres between the top lens of an eyepiece and the point where your eye must be to see the full field of view. Short eye relief (under 10mm) makes observing uncomfortable, especially with spectacles. Spectacle wearers need at least 15–20mm of eye relief to see the full field without removing their glasses.</p>
+      </div>
+
+      <!-- ── F ── -->
+      <div class="glossary-letter" id="F">F</div>
+
+      <div class="glossary-entry" id="focal-length" data-term="focal length">
+        <span class="glossary-term">Focal length <a class="glossary-term-link" href="#focal-length">#focal-length</a></span>
+        <p class="glossary-def">The distance in millimetres from the primary optical element to the point where parallel light rays converge (the focal point). A longer focal length gives higher magnification with a given eyepiece but a narrower field of view. Typical ranges: short refractors 400–600mm, Newtonians 900–1500mm, SCTs 1000–2000mm.</p>
+      </div>
+
+      <div class="glossary-entry" id="focal-ratio" data-term="focal ratio">
+        <span class="glossary-term">Focal ratio (f/number) <a class="glossary-term-link" href="#focal-ratio">#focal-ratio</a></span>
+        <p class="glossary-def">The focal length divided by the aperture, written as f/5, f/8, etc. Low f/numbers (f/4–f/6) are "fast" — wide fields, bright images of extended objects, shorter tubes. High f/numbers (f/10–f/15) are "slow" — narrow fields, better planetary magnification, longer tubes. Fast scopes are preferred for astrophotography of faint nebulae; slow scopes suit planetary work.</p>
+      </div>
+
+      <!-- ── G ── -->
+      <div class="glossary-letter" id="G">G</div>
+
+      <div class="glossary-entry" id="goto" data-term="goto">
+        <span class="glossary-term">GoTo mount <a class="glossary-term-link" href="#goto">#goto</a></span>
+        <p class="glossary-def">A computerised mount that can automatically slew (rotate) to any object in its onboard database once a two- or three-star alignment has been performed. After alignment, the user selects an object from the handset, and the mount moves to point at it. Very useful for finding faint objects but requires a brief alignment process at the start of each session.</p>
+      </div>
+
+      <!-- ── M ── -->
+      <div class="glossary-letter" id="M">M</div>
+
+      <div class="glossary-entry" id="magnification" data-term="magnification">
+        <span class="glossary-term">Magnification <a class="glossary-term-link" href="#magnification">#magnification</a></span>
+        <p class="glossary-def">How much larger an object appears compared with the naked eye, calculated as: Telescope focal length (mm) ÷ Eyepiece focal length (mm). A 1000mm telescope with a 10mm eyepiece gives 100× magnification. Maximum useful magnification is approximately 50× per inch of aperture (or 2× per mm). Beyond this, the image becomes dim and blurry regardless of atmospheric conditions.</p>
+      </div>
+
+      <div class="glossary-entry" id="messier" data-term="messier">
+        <span class="glossary-term">Messier catalogue <a class="glossary-term-link" href="#messier">#messier</a></span>
+        <p class="glossary-def">A list of 110 bright deep-sky objects compiled by French astronomer Charles Messier (1730–1817), originally to help comet hunters avoid false alarms. Messier objects are designated M1 through M110 and include the most spectacular nebulae, galaxies, and star clusters visible from the northern hemisphere. Completing all 110 in a single night is called a "Messier marathon."</p>
+      </div>
+
+      <!-- ── O ── -->
+      <div class="glossary-letter" id="O">O</div>
+
+      <div class="glossary-entry" id="opposition" data-term="opposition">
+        <span class="glossary-term">Opposition <a class="glossary-term-link" href="#opposition">#opposition</a></span>
+        <p class="glossary-def">The point in an outer planet's orbit when it is directly opposite the Sun in Earth's sky — i.e. it rises at sunset, is highest at midnight, and sets at sunrise. The planet is closest to Earth around opposition and is fully illuminated (like a full moon), making it the best time to observe it at maximum size and brightness.</p>
+      </div>
+
+      <!-- ── P ── -->
+      <div class="glossary-letter" id="P">P</div>
+
+      <div class="glossary-entry" id="polar-alignment" data-term="polar alignment">
+        <span class="glossary-term">Polar alignment <a class="glossary-term-link" href="#polar-alignment">#polar-alignment</a></span>
+        <p class="glossary-def">The process of orienting an equatorial mount's polar axis parallel to Earth's rotational axis (pointing at the celestial pole — Polaris for northern hemisphere observers). Precise polar alignment allows a single-axis motor to track the sky accurately. Rough alignment (within 1–2°) is sufficient for visual use; precise alignment (to arc-minutes) is required for unguided astrophotography.</p>
+        <p class="glossary-see">See: <a href="../sections/setup.html#polar-alignment">Polar alignment procedure</a></p>
+      </div>
+
+      <!-- ── R ── -->
+      <div class="glossary-letter" id="R">R</div>
+
+      <div class="glossary-entry" id="refractor" data-term="refractor">
+        <span class="glossary-term">Refractor <a class="glossary-term-link" href="#refractor">#refractor</a></span>
+        <p class="glossary-def">A telescope that uses a lens (objective) at the front to gather and focus light. Refractors require no collimation, provide high-contrast images, and are excellent for planetary and double-star work. Achromatic refractors suffer from chromatic aberration (colour fringing) at low f/ratios; apochromatic (APO) designs correct this but cost significantly more.</p>
+      </div>
+
+      <div class="glossary-entry" id="reflector" data-term="reflector">
+        <span class="glossary-term">Reflector (Newtonian) <a class="glossary-term-link" href="#reflector">#reflector</a></span>
+        <p class="glossary-def">A telescope that uses a concave primary mirror to gather light, reflecting it to a secondary mirror and then to the eyepiece at the side of the tube. Reflectors offer the most aperture per pound and are free of chromatic aberration but require periodic collimation. The most common and affordable design for large-aperture instruments.</p>
+      </div>
+
+      <div class="glossary-entry" id="resolution" data-term="resolution">
+        <span class="glossary-term">Resolution <a class="glossary-term-link" href="#resolution">#resolution</a></span>
+        <p class="glossary-def">The ability of a telescope to distinguish fine detail or split close double stars. Theoretical resolution (Dawes limit) ≈ 116 ÷ aperture in mm (arc-seconds). A 100mm telescope can theoretically resolve features 1.16 arc-seconds apart. Atmospheric seeing usually limits resolution to 1–3 arc-seconds on most nights, meaning aperture above 120mm often cannot be fully exploited for planetary work.</p>
+      </div>
+
+      <!-- ── S ── -->
+      <div class="glossary-letter" id="S">S</div>
+
+      <div class="glossary-entry" id="seeing" data-term="seeing">
+        <span class="glossary-term">Seeing <a class="glossary-term-link" href="#seeing">#seeing</a></span>
+        <p class="glossary-def">The steadiness of the atmosphere for astronomical observing, caused by temperature differences creating air turbulence. Poor seeing makes stars twinkle rapidly and blurs fine planetary detail. Good seeing is rated on the Antoniadi scale (I–V) or Pickering scale (1–10). Seeing is most stable at high altitude, after midnight, in stable high-pressure weather, and away from urban heat islands.</p>
+      </div>
+
+      <div class="glossary-entry" id="star-hopping" data-term="star hopping">
+        <span class="glossary-term">Star hopping <a class="glossary-term-link" href="#star-hopping">#star-hopping</a></span>
+        <p class="glossary-def">A navigation technique for finding faint objects without a GoTo mount, by using the positions of bright, recognisable stars as stepping stones. Starting from a bright star, the observer makes a series of short, known moves to arrive at the target. Requires a star atlas or chart and teaches excellent sky knowledge.</p>
+        <p class="glossary-see">Full guide: <a href="../sections/star-hopping.html">Star hopping</a></p>
+      </div>
+
+      <!-- ── T ── -->
+      <div class="glossary-letter" id="T">T</div>
+
+      <div class="glossary-entry" id="terminator" data-term="terminator">
+        <span class="glossary-term">Terminator (lunar) <a class="glossary-term-link" href="#terminator">#terminator</a></span>
+        <p class="glossary-def">The boundary between the illuminated and dark portions of the Moon's surface. Craters, mountains, and valleys along the terminator cast long shadows that reveal dramatic three-dimensional relief. The best lunar observing is along the terminator, not at full moon when shadows are minimal and the surface appears flat.</p>
+      </div>
+
+      <div class="glossary-entry" id="transparency" data-term="transparency">
+        <span class="glossary-term">Transparency <a class="glossary-term-link" href="#transparency">#transparency</a></span>
+        <p class="glossary-def">The clarity of the atmosphere — how much light is absorbed or scattered before reaching your telescope. High transparency means dry, clean air with minimal aerosols; low transparency means haze, thin cloud, or high humidity. Good transparency is essential for seeing faint deep-sky objects; planetary observing cares less about transparency and more about seeing.</p>
+      </div>
+
+      <!-- ── Z ── -->
+      <div class="glossary-letter" id="Z">Z</div>
+
+      <div class="glossary-entry" id="zenith" data-term="zenith">
+        <span class="glossary-term">Zenith <a class="glossary-term-link" href="#zenith">#zenith</a></span>
+        <p class="glossary-def">The point directly overhead, at 90° altitude. Objects near the zenith pass through the least amount of atmosphere and generally give the best images. A "zenith angle" or "zenith distance" describes how far an object is from directly overhead. The complementary term is "altitude" — the angular height above the horizon.</p>
+      </div>
+
+      <hr>
+      <p style="color:var(--muted);font-size:.85rem;font-family:var(--font-display)">
+        Missing a term? <a href="https://github.com/rabidkoala25/telescope-guide/issues" target="_blank">Open an issue on GitHub</a> and we'll add it.
+      </p>
+
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="../sections/maintenance.html" class="page-nav-link prev">
+          <span class="page-nav-dir">← Previous</span>
+          <span class="page-nav-title">Maintenance &amp; Care</span>
+        </a>
+        <a href="../appendix/quick-reference.html" class="page-nav-link next">
+          <span class="page-nav-dir">Next →</span>
+          <span class="page-nav-title">Quick Reference</span>
+        </a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-text">© 2025 Telescope Club · Built with ♥ and hosted on GitHub Pages</div>
+      <div class="footer-links">
+        <a href="https://github.com/rabidkoala25/telescope-guide" target="_blank" rel="noopener">GitHub</a>
+        <a href="../appendix/glossary.html">Glossary</a>
+        <a href="../appendix/resources.html">Resources</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+<script src="../assets/js/main.js"></script>
+<script>
+  // Glossary live filter
+  const filterInput = document.getElementById('glossary-filter');
+  const entries     = document.querySelectorAll('.glossary-entry');
+  const letters     = document.querySelectorAll('.glossary-letter');
+
+  filterInput.addEventListener('input', () => {
+    const q = filterInput.value.toLowerCase().trim();
+    entries.forEach(entry => {
+      const text = entry.textContent.toLowerCase();
+      entry.classList.toggle('glossary-hidden', q.length > 0 && !text.includes(q));
+    });
+    // Hide letter headings if no entries below them are visible
+    letters.forEach(letter => {
+      let next = letter.nextElementSibling;
+      let hasVisible = false;
+      while (next && !next.classList.contains('glossary-letter')) {
+        if (next.classList.contains('glossary-entry') && !next.classList.contains('glossary-hidden')) {
+          hasVisible = true; break;
+        }
+        next = next.nextElementSibling;
+      }
+      letter.classList.toggle('glossary-hidden', !hasVisible && q.length > 0);
+    });
+  });
+</script>
+</body>
+</html>
